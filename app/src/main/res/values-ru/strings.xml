@@ -1,0 +1,59 @@
+<resources>
+    <string name="app_name">Будильник</string>
+    <string name="title_home">Будильники</string>
+    <string name="title_dashboard">Новый будильник</string>
+    <string name="title_notifications">Настройки</string>
+    
+    <!-- Alarm strings -->
+    <string name="add_alarm">Добавить будильник</string>
+    <string name="edit_alarm">Редактировать будильник</string>
+    <string name="delete_alarm">Удалить будильник</string>
+    <string name="preview_alarm">Предпросмотр будильника</string>
+    <string name="save_alarm">Сохранить</string>
+    <string name="alarm_name">Название будильника</string>
+    <string name="alarm_time">Установить время</string>
+    <string name="alarm_days">Дни повтора</string>
+    <string name="alarm_challenge_text">Текст задания</string>
+    <string name="alarm_challenge_hint">Введите текст для отключения будильника</string>
+    <string name="no_alarms">Будильники не установлены</string>
+    
+    <!-- Mission types -->
+    <string name="mission_type">Тип задания</string>
+    <string name="gpt_chat_mission">GPT Чат</string>
+    <string name="gpt_chat_mission_description">Общайтесь с GPT голосом для выполнения заданий пробуждения</string>
+    <string name="gpt_mission">GPT задание</string>
+    <string name="voice_gpt_mission">Голосовое GPT задание</string>
+    <string name="gpt_mission_description">Сделайте фото и позвольте GPT проверить, соответствует ли оно требованиям</string>
+    <string name="voice_gpt_mission_description">Голосовое общение с GPT для произношения фраз пробуждения</string>
+    <string name="no_photo_description">Описание фото не задано</string>
+    <string name="setup_gpt_mission">Настроить GPT задание</string>
+    <string name="setup_voice_mission">Настроить голосовое задание</string>
+    <string name="voice_phrases_setting">Фразы пробуждения</string>
+    <string name="repeat_count_setting">Количество повторений</string>
+    <string name="use_custom_phrases">Использовать свои фразы</string>
+    <string name="use_default_phrases">Использовать стандартные фразы</string>
+    <string name="setup_gpt_chat_mission">Настроить GPT Чат</string>
+    <string name="gpt_chat_not_configured">GPT чат не настроен</string>
+    
+    <!-- Days of week -->
+    <string name="monday">П</string>
+    <string name="tuesday">В</string>
+    <string name="wednesday">С</string>
+    <string name="thursday">Ч</string>
+    <string name="friday">Пт</string>
+    <string name="saturday">Сб</string>
+    <string name="sunday">Вс</string>
+    
+    <!-- Alarm activity -->
+    <string name="alarm_ringing">Будильник!</string>
+    <string name="enter_challenge_text">Введите текст для отключения будильника</string>
+    <string name="dismiss_alarm">Отключить</string>
+    <string name="snooze_alarm">Отложить</string>
+    <string name="incorrect_text">Неверный текст, попробуйте снова</string>
+    
+    <!-- Settings -->
+    <string name="language_setting">Язык приложения</string>
+    <string name="language_english">English</string>
+    <string name="language_russian">Русский</string>
+    <string name="language_changed">Язык изменен. Перезапустите приложение</string>
+</resources> 

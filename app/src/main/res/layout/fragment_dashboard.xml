@@ -1,0 +1,499 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ui.dashboard.DashboardFragment">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginBottom="8dp"
+        app:layout_constraintBottom_toTopOf="@+id/saveAlarmButton"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingLeft="16dp"
+            android:paddingRight="16dp"
+            android:paddingBottom="16dp"
+            android:paddingTop="8dp">
+
+            <!-- Заголовок убран для большего пространства -->
+
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                app:cardBackgroundColor="@color/card_background"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="16dp"
+                        android:hint="@string/alarm_name"
+                        android:textColorHint="@color/white"
+                        app:boxBackgroundColor="#30FFFFFF"
+                        app:boxStrokeColor="@color/white"
+                        app:hintTextColor="@color/white">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/alarmNameEditText"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="text"
+                            android:textColor="@color/white" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        android:text="@string/alarm_time"
+                        android:textColor="@color/white"
+                        android:textSize="16sp" />
+
+                    <TimePicker
+                        android:id="@+id/alarmTimePicker"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="16dp"
+                        android:background="#30FFFFFF"
+                        android:numbersTextColor="@color/white"
+                        android:timePickerMode="spinner" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        android:text="@string/alarm_days"
+                        android:textColor="@color/white"
+                        android:textSize="16sp" />
+
+                    <!-- Daily checkbox -->
+                    <CheckBox
+                        android:id="@+id/dailyCheckBox"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="12dp"
+                        android:buttonTint="@color/white"
+                        android:text="Ежедневно"
+                        android:textColor="@color/white"
+                        android:textSize="16sp" />
+
+                    <!-- Days of week -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="16dp"
+                        android:orientation="horizontal"
+                        android:gravity="center"
+                        android:paddingHorizontal="16dp">
+
+                        <Button
+                            android:id="@+id/mondayButton"
+                            android:layout_width="0dp"
+                            android:layout_height="40dp"
+                            android:layout_weight="1"
+                            android:layout_marginHorizontal="2dp"
+                            android:background="@drawable/day_button_selector"
+                            android:text="@string/monday"
+                            android:textColor="@drawable/day_button_text_selector"
+                            android:textSize="11sp"
+                            android:textStyle="bold"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:minWidth="0dp"
+                            android:minHeight="0dp"
+                            android:padding="0dp" />
+
+                        <Button
+                            android:id="@+id/tuesdayButton"
+                            android:layout_width="0dp"
+                            android:layout_height="40dp"
+                            android:layout_weight="1"
+                            android:layout_marginHorizontal="2dp"
+                            android:background="@drawable/day_button_selector"
+                            android:text="@string/tuesday"
+                            android:textColor="@drawable/day_button_text_selector"
+                            android:textSize="11sp"
+                            android:textStyle="bold"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:minWidth="0dp"
+                            android:minHeight="0dp"
+                            android:padding="0dp" />
+
+                        <Button
+                            android:id="@+id/wednesdayButton"
+                            android:layout_width="0dp"
+                            android:layout_height="40dp"
+                            android:layout_weight="1"
+                            android:layout_marginHorizontal="2dp"
+                            android:background="@drawable/day_button_selector"
+                            android:text="@string/wednesday"
+                            android:textColor="@drawable/day_button_text_selector"
+                            android:textSize="11sp"
+                            android:textStyle="bold"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:minWidth="0dp"
+                            android:minHeight="0dp"
+                            android:padding="0dp" />
+
+                        <Button
+                            android:id="@+id/thursdayButton"
+                            android:layout_width="0dp"
+                            android:layout_height="40dp"
+                            android:layout_weight="1"
+                            android:layout_marginHorizontal="2dp"
+                            android:background="@drawable/day_button_selector"
+                            android:text="@string/thursday"
+                            android:textColor="@drawable/day_button_text_selector"
+                            android:textSize="11sp"
+                            android:textStyle="bold"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:minWidth="0dp"
+                            android:minHeight="0dp"
+                            android:padding="0dp" />
+
+                        <Button
+                            android:id="@+id/fridayButton"
+                            android:layout_width="0dp"
+                            android:layout_height="40dp"
+                            android:layout_weight="1"
+                            android:layout_marginHorizontal="2dp"
+                            android:background="@drawable/day_button_selector"
+                            android:text="@string/friday"
+                            android:textColor="@drawable/day_button_text_selector"
+                            android:textSize="11sp"
+                            android:textStyle="bold"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:minWidth="0dp"
+                            android:minHeight="0dp"
+                            android:padding="0dp" />
+
+                        <Button
+                            android:id="@+id/saturdayButton"
+                            android:layout_width="0dp"
+                            android:layout_height="40dp"
+                            android:layout_weight="1"
+                            android:layout_marginHorizontal="2dp"
+                            android:background="@drawable/day_button_selector"
+                            android:text="@string/saturday"
+                            android:textColor="@drawable/day_button_text_selector"
+                            android:textSize="11sp"
+                            android:textStyle="bold"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:minWidth="0dp"
+                            android:minHeight="0dp"
+                            android:padding="0dp" />
+
+                        <Button
+                            android:id="@+id/sundayButton"
+                            android:layout_width="0dp"
+                            android:layout_height="40dp"
+                            android:layout_weight="1"
+                            android:layout_marginHorizontal="2dp"
+                            android:background="@drawable/day_button_selector"
+                            android:text="@string/sunday"
+                            android:textColor="@drawable/day_button_text_selector"
+                            android:textSize="11sp"
+                            android:textStyle="bold"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:minWidth="0dp"
+                            android:minHeight="0dp"
+                            android:padding="0dp" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        android:text="@string/mission_type"
+                        android:textColor="@color/white"
+                        android:textSize="16sp" />
+
+                    <RadioGroup
+                        android:id="@+id/missionTypeRadioGroup"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="16dp"
+                        android:orientation="vertical">
+
+                        <RadioButton
+                            android:id="@+id/gptMissionRadioButton"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:buttonTint="@color/white"
+                            android:text="@string/gpt_mission"
+                            android:textColor="@color/white"
+                            android:checked="true"
+                            android:padding="8dp" />
+
+                        <RadioButton
+                            android:id="@+id/aiTaskMissionRadioButton"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:buttonTint="@color/white"
+                            android:text="AI задание"
+                            android:textColor="@color/white"
+                            android:padding="8dp" />
+
+                        <RadioButton
+                            android:id="@+id/videoGeminiDirectMissionRadioButton"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:buttonTint="@color/white"
+                            android:text="Видео миссия"
+                            android:textColor="@color/white"
+                            android:padding="8dp" />
+
+                        <RadioButton
+                            android:id="@+id/geminiVoiceMissionRadioButton"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:buttonTint="@color/white"
+                            android:text="Голосовой Gemini"
+                            android:textColor="@color/white"
+                            android:padding="8dp" />
+
+                    </RadioGroup>
+
+                    <LinearLayout
+                        android:id="@+id/gptMissionLayout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:layout_marginBottom="16dp">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/gpt_mission_description"
+                            android:textColor="@color/white"
+                            android:textSize="14sp"
+                            android:layout_marginBottom="8dp" />
+
+                        <TextView
+                            android:id="@+id/photoDescriptionPreview"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/no_photo_description"
+                            android:textColor="#CCCCCC"
+                            android:textSize="14sp"
+                            android:background="#30FFFFFF"
+                            android:padding="12dp"
+                            android:layout_marginBottom="8dp" />
+
+                        <Button
+                            android:id="@+id/setupGptMissionButton"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/setup_gpt_mission"
+                            android:background="@drawable/rounded_button"
+                            android:textColor="@color/button_text_color" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/aiTaskMissionLayout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:layout_marginBottom="16dp"
+                        android:visibility="gone">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="AI задание позволит выполнить любую поставленную задачу с проверкой через GPT"
+                            android:textColor="@color/white"
+                            android:textSize="14sp"
+                            android:layout_marginBottom="8dp" />
+
+                        <TextView
+                            android:id="@+id/aiTaskMissionPreview"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="AI задание не настроено"
+                            android:textColor="#CCCCCC"
+                            android:textSize="14sp"
+                            android:background="#30FFFFFF"
+                            android:padding="12dp"
+                            android:layout_marginBottom="8dp" />
+
+                        <Button
+                            android:id="@+id/setupAiTaskMissionButton"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Настроить AI задание"
+                            android:background="@drawable/rounded_button"
+                            android:textColor="@color/button_text_color" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/videoGeminiDirectMissionLayout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:layout_marginBottom="16dp"
+                        android:visibility="gone">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Миссия с видео через оригинальный Gemini API"
+                            android:textColor="@color/white"
+                            android:textSize="16sp"
+                            android:layout_marginBottom="8dp" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Использует Gemini 2.5 Flash API. Запишите видео 10-15 сек в нормальном качестве, где видно ваше лицо с открытыми глазами в сидячем/стоячем положении. Обработка ~20-60 сек. Лимиты: 15 запросов/мин, 1500/день."
+                            android:textColor="#CCCCCC"
+                            android:textSize="14sp"
+                            android:layout_marginBottom="8dp" />
+
+                        <TextView
+                            android:id="@+id/videoDirectMissionStatus"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="✅ Миссия готова к использованию"
+                            android:textColor="#00FF00"
+                            android:textSize="14sp"
+                            android:background="#30FFFFFF"
+                            android:padding="12dp"
+                            android:layout_marginBottom="8dp" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Длительность повторных проверок:"
+                            android:textColor="@color/white"
+                            android:textSize="14sp"
+                            android:layout_marginTop="16dp"
+                            android:layout_marginBottom="8dp" />
+
+                        <RadioGroup
+                            android:id="@+id/recheckDurationRadioGroup"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+
+                            <RadioButton
+                                android:id="@+id/recheck15min"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="15 мин"
+                                android:textColor="@color/white"
+                                android:buttonTint="@color/white"/>
+
+                            <RadioButton
+                                android:id="@+id/recheck30min"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="30 мин"
+                                android:textColor="@color/white"
+                                android:buttonTint="@color/white"/>
+
+                            <RadioButton
+                                android:id="@+id/recheck60min"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="1 час"
+                                android:textColor="@color/white"
+                                android:buttonTint="@color/white"/>
+                        </RadioGroup>
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/geminiVoiceMissionLayout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:layout_marginBottom="16dp"
+                        android:visibility="gone">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Голосовой ассистент Gemini Live API"
+                            android:textColor="@color/white"
+                            android:textSize="16sp"
+                            android:layout_marginBottom="8dp" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Ведите голосовой диалог с Gemini. Режимы: беседа, задания, повторение фраз, перевод слов."
+                            android:textColor="#CCCCCC"
+                            android:textSize="14sp"
+                            android:layout_marginBottom="8dp" />
+
+                        <TextView
+                            android:id="@+id/geminiVoiceMissionPreview"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Голосовая миссия не настроена"
+                            android:textColor="#FFEB3B"
+                            android:textSize="14sp"
+                            android:background="#30FFFFFF"
+                            android:padding="12dp"
+                            android:layout_marginBottom="8dp" />
+
+                        <Button
+                            android:id="@+id/setupGeminiVoiceMissionButton"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Настроить голосовую миссию"
+                            android:background="@drawable/rounded_button"
+                            android:textColor="@color/button_text_color" />
+
+                    </LinearLayout>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+        </LinearLayout>
+    </ScrollView>
+
+    <Button
+        android:id="@+id/saveAlarmButton"
+        android:layout_width="0dp"
+        android:layout_height="56dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="16dp"
+        android:background="@drawable/rounded_button"
+        android:elevation="4dp"
+        android:text="@string/save_alarm"
+        android:textColor="@color/button_text_color"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

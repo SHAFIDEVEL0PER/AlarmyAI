@@ -1,0 +1,82 @@
+# NoMercy - Android AI Assistant App
+
+## Контекст проекта
+Мы создаём Android приложение ИИ-ассистент (интеграция лучших моделей GPT, Gemini и т.д) который помогает просыпаться по утрам, выполнять поставленые задачи на день, контролировать себя, соблюдать дисциплину и обучение любому навыку.
+
+**КРИТИЧЕСКИ ВАЖНО**: При написании кода быть на 100% уверенным что ты НЕ ЛОМАЕШЬ ничего существующего!
+
+## Технические требования
+
+### Архитектура и компоненты
+- **Language**: Java 11
+- **Package**: com.example.nomercy  
+- **Architecture**: MVVM pattern с AndroidX ViewModel и LiveData
+- **UI**: ViewBinding для всех layouts
+- **Navigation**: AndroidX Navigation Component
+- **Database**: Room для локального хранения данных будильников
+- **AI Services**: OpenAI API, потенциально Gemini
+- **Audio**: MediaPlayer, TextToSpeech для голосового взаимодействия
+
+### Структура пакетов
+```
+com.example.nomercy/
+├── MainActivity.java (главная активность)
+├── AlarmActivity.java (активность будильника)
+├── data/ (база данных и репозитории)
+├── model/ (модели данных)
+├── service/ (сервисы: AlarmService, OpenAIService, VoiceService)
+├── receiver/ (BroadcastReceiver для будильников)
+├── ui/ (фрагменты и ViewModels по функциям)
+├── util/ (утилиты: AlarmManagerHelper, LanguageHelper)
+```
+
+## Правила разработки
+
+### Стиль кода Java
+- **Naming**: camelCase для методов и переменных, PascalCase для классов
+- **Constants**: UPPER_SNAKE_CASE для статических констант
+- **Resources**: snake_case для всех ресурсов (layouts, ids, strings)
+- **Annotations**: Всегда использовать @Override, @NonNull/@Nullable где применимо
+- **Exception handling**: Всегда обрабатывать исключения, особенно для Network/IO операций
+
+### Android-специфичные правила
+- **Lifecycle**: Всегда учитывать lifecycle компонентов при работе с асинхронными операциями
+- **Threading**: UI операции только в Main Thread, тяжелые операции в background threads
+- **Memory**: Избегать memory leaks - не держать ссылки на Context в статических переменных
+- **Permissions**: Проверять runtime permissions для опасных разрешений
+- **ViewBinding**: Обязательно использовать ViewBinding вместо findViewById
+
+
+
+### Alarm System
+- **AlarmManager**: Использовать setExactAndAllowWhileIdle для надежных будильников
+- **Foreground Service**: Для проигрывания звука будильника использовать foreground service
+- **Wake Lock**: Корректно управлять wake locks для предотвращения засыпания устройства
+- **Notification**: Persistent уведомления для активных будильников
+
+### Performance
+- **Lazy Loading**: Загружать данные по требованию
+- **Caching**: Кешировать результаты AI запросов где возможно  
+- **Image Optimization**: Оптимизировать изображения для разных плотностей экрана
+- **Database**: Использовать индексы и оптимизированные запросы
+
+### Security
+- **Data Protection**: Шифровать чувствительные пользовательские данные
+- **Network**: Использовать HTTPS для всех сетевых запросов
+- **Local Storage**: Безопасно хранить токены и пароли
+
+## При написании кода всегда:
+1. Проверь существующую структуру файлов и классов
+2. Соблюдай existing naming conventions
+3. Добавляй необходимые импорты
+4. Обрабатывай исключения
+5. Используй правильные lifecycle методы
+6. Тестируй на разных версиях Android (minSdk 24)
+7. Документируй публичные методы JavaDoc комментариями
+
+## Когда добавляешь новую функциональность:
+- Создавай отдельные классы/интерфейсы для новых фич
+- Следуй Single Responsibility Principle
+- Используй Dependency Injection где применимо
+- Добавляй unit тесты для бизнес-логики
+- Проверяй совместимость с существующим кодом

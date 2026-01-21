@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Outer glow -->
+    <item>
+        <shape android:shape="oval">
+            <gradient
+                android:type="radial"
+                android:gradientRadius="50dp"
+                android:centerX="0.5"
+                android:centerY="0.5"
+                android:startColor="#668B5CF6"
+                android:endColor="#008B5CF6" />
+            <size android:width="104dp" android:height="104dp" />
+        </shape>
+    </item>
+    <!-- Border gradient -->
+    <item android:left="8dp" android:top="8dp" android:right="8dp" android:bottom="8dp">
+        <shape android:shape="oval">
+            <gradient
+                android:type="linear"
+                android:angle="135"
+                android:startColor="#998B5CF6"
+                android:endColor="#4D6366F1" />
+            <size android:width="88dp" android:height="88dp" />
+        </shape>
+    </item>
+    <!-- Inner background -->
+    <item android:left="10dp" android:top="10dp" android:right="10dp" android:bottom="10dp">
+        <shape android:shape="oval">
+            <gradient
+                android:type="linear"
+                android:angle="165"
+                android:startColor="#1a1a2e"
+                android:endColor="#16162a" />
+            <size android:width="84dp" android:height="84dp" />
+        </shape>
+    </item>
+</layer-list>

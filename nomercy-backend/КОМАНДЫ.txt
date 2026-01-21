@@ -1,0 +1,148 @@
+═══════════════════════════════════════════════════════════════
+  NoMercy Backend - Быстрые команды (шпаргалка)
+═══════════════════════════════════════════════════════════════
+
+📖 ПОЛНАЯ ИНСТРУКЦИЯ: cat /root/nomercy-backend/УСТАНОВКА.md
+
+═══════════════════════════════════════════════════════════════
+🚀 БЫСТРАЯ УСТАНОВКА (скопируйте всё сразу):
+═══════════════════════════════════════════════════════════════
+
+# 1. Обновление системы
+apt update && apt upgrade -y
+
+# 2. Установка зависимостей
+apt install -y python3.11 python3.11-venv python3-pip nginx git curl ufw
+
+# 3. Создание пользователя
+useradd --system --create-home --shell /bin/bash nomercy
+
+# 4. Копирование файлов
+mkdir -p /opt/nomercy-backend/logs
+cp -r /root/nomercy-backend/* /opt/nomercy-backend/
+chown -R nomercy:nomercy /opt/nomercy-backend
+chmod 755 /opt/nomercy-backend
+
+# 5. Создание virtualenv и установка зависимостей
+cd /opt/nomercy-backend
+sudo -u nomercy python3.11 -m venv venv
+sudo -u nomercy /opt/nomercy-backend/venv/bin/pip install --upgrade pip
+sudo -u nomercy /opt/nomercy-backend/venv/bin/pip install -r requirements.txt
+
+# 6. Создание .env файла
+cp /opt/nomercy-backend/.env.example /opt/nomercy-backend/.env
+nano /opt/nomercy-backend/.env
+# Установите GEMINI_API_KEY=ваш_ключ
+
+═══════════════════════════════════════════════════════════════
+⚙️  СОЗДАНИЕ SYSTEMD СЕРВИСА:
+═══════════════════════════════════════════════════════════════
+
+nano /etc/systemd/system/nomercy-backend.service
+
+# Скопируйте содержимое из УСТАНОВКА.md (Шаг 10)
+
+# Затем:
+systemctl daemon-reload
+systemctl start nomercy-backend
+systemctl enable nomercy-backend
+systemctl status nomercy-backend
+
+═══════════════════════════════════════════════════════════════
+🌐 НАСТРОЙКА NGINX:
+═══════════════════════════════════════════════════════════════
+
+nano /etc/nginx/sites-available/nomercy-backend
+
+# Скопируйте содержимое из УСТАНОВКА.md (Шаг 13)
+# Замените YOUR_SERVER_IP на реальный IP!
+
+# Затем:
+ln -sf /etc/nginx/sites-available/nomercy-backend /etc/nginx/sites-enabled/
+rm -f /etc/nginx/sites-enabled/default
+nginx -t
+systemctl reload nginx
+
+═══════════════════════════════════════════════════════════════
+🔥 FIREWALL:
+═══════════════════════════════════════════════════════════════
+
+ufw allow 22
+ufw allow 80
+ufw allow 443
+ufw enable
+
+═══════════════════════════════════════════════════════════════
+✅ ПРОВЕРКА:
+═══════════════════════════════════════════════════════════════
+
+# Локально:
+curl http://localhost:8000/health
+
+# С внешнего устройства (замените IP):
+curl http://YOUR_SERVER_IP/health
+
+# Ожидаемый ответ:
+# {"status":"healthy","version":"1.0.0",...}
+
+═══════════════════════════════════════════════════════════════
+📊 ПОЛЕЗНЫЕ КОМАНДЫ:
+═══════════════════════════════════════════════════════════════
+
+# Статус сервиса:
+systemctl status nomercy-backend
+
+# Перезагрузка:
+systemctl restart nomercy-backend
+
+# Логи (в реальном времени):
+journalctl -u nomercy-backend -f
+
+# Логи приложения:
+tail -f /opt/nomercy-backend/logs/nomercy.log
+
+# Последние 50 строк логов:
+journalctl -u nomercy-backend -n 50
+
+# Проверка конфига:
+cat /opt/nomercy-backend/.env
+
+# Проверка Nginx:
+nginx -t
+systemctl status nginx
+
+═══════════════════════════════════════════════════════════════
+❌ РЕШЕНИЕ ПРОБЛЕМ:
+═══════════════════════════════════════════════════════════════
+
+# Сервис не запускается:
+journalctl -u nomercy-backend -n 100
+systemctl restart nomercy-backend
+
+# Проверка API ключа:
+cat /opt/nomercy-backend/.env | grep GEMINI_API_KEY
+
+# Проверка портов:
+ss -tlnp | grep :8000
+ss -tlnp | grep :80
+
+# Перезагрузка всего:
+systemctl restart nomercy-backend
+systemctl restart nginx
+
+═══════════════════════════════════════════════════════════════
+🔄 ОБНОВЛЕНИЕ:
+═══════════════════════════════════════════════════════════════
+
+systemctl stop nomercy-backend
+cp -r /opt/nomercy-backend /opt/nomercy-backend-backup-$(date +%Y%m%d)
+cp -r /root/nomercy-backend/* /opt/nomercy-backend/
+sudo -u nomercy /opt/nomercy-backend/venv/bin/pip install -r /opt/nomercy-backend/requirements.txt
+systemctl start nomercy-backend
+systemctl status nomercy-backend
+
+═══════════════════════════════════════════════════════════════
+
+📖 ПОДРОБНОСТИ: Читайте /root/nomercy-backend/УСТАНОВКА.md
+
+═══════════════════════════════════════════════════════════════

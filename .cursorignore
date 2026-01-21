@@ -1,0 +1,64 @@
+# Build directories
+**/build/
+**/target/
+**/out/
+
+# Generated files
+**/generated/
+**/.gradle/
+**/gradlew
+**/gradlew.bat
+**/gradle-wrapper.jar
+
+# IDE files
+**/.idea/
+**/*.iml
+**/.vscode/
+**/.DS_Store
+
+# Android specific
+**/R.java
+**/BuildConfig.java
+**/.apt_generated/
+**/captures/
+**/app-debug.apk
+
+# Dependencies
+**/node_modules/
+**/vendor/
+
+# Logs
+**/*.log
+
+# Temporary files
+**/*.tmp
+**/*.temp
+**/*.swp
+**/*.swo
+
+# System files
+**/Thumbs.db
+**/.DS_Store
+
+# Local properties (may contain sensitive data)
+**/local.properties
+
+# Smali decompiled files
+**/smali/
+
+# APK files
+**/*.apk
+**/*.aab
+
+# Backup files
+**/*.bak
+**/*.backup
+
+# Large binary files
+**/*.jar
+**/*.dex
+**/*.bin
+
+# Test results
+**/test-results/
+**/test-reports/

@@ -1,0 +1,70 @@
+<resources>
+    <string name="app_name">Alarm App</string>
+    <string name="title_home">Alarms</string>
+    <string name="title_dashboard">New Alarm</string>
+    <string name="title_notifications">Settings</string>
+    
+    <!-- Alarm strings -->
+    <string name="add_alarm">Add Alarm</string>
+    <string name="edit_alarm">Edit Alarm</string>
+    <string name="delete_alarm">Delete Alarm</string>
+    <string name="preview_alarm">Preview Alarm</string>
+    <string name="save_alarm">Save</string>
+    <string name="alarm_name">Alarm Name</string>
+    <string name="alarm_time">Set Time</string>
+    <string name="alarm_days">Repeat Days</string>
+    <string name="alarm_challenge_text">Challenge Text</string>
+    <string name="alarm_challenge_hint">Enter text to dismiss alarm</string>
+    <string name="no_alarms">No alarms set</string>
+    
+    <!-- Mission types -->
+    <string name="mission_type">Mission Type</string>
+    <string name="gpt_chat_mission">GPT Chat Mission</string>
+    <string name="gpt_chat_mission_description">Chat with GPT using voice input to complete wake-up challenge</string>
+    <string name="setup_gpt_chat_mission">Setup GPT Chat</string>
+    <string name="gpt_chat_not_configured">GPT chat not configured</string>
+    <string name="gpt_mission">GPT Mission</string>
+    <string name="voice_gpt_mission">Voice GPT Mission</string>
+    <string name="gpt_mission_description">Take a photo and let GPT verify it matches your requirements</string>
+    <string name="voice_gpt_mission_description">Speak with GPT to complete wake-up phrases</string>
+    <string name="no_photo_description">No photo description set</string>
+    <string name="setup_gpt_mission">Setup GPT Mission</string>
+    <string name="setup_voice_mission">Setup Voice Mission</string>
+    <string name="voice_phrases_setting">Wake-up Phrases</string>
+    <string name="repeat_count_setting">Repeat Count</string>
+    <string name="use_custom_phrases">Use Custom Phrases</string>
+    <string name="use_default_phrases">Use Default Phrases</string>
+    
+    <!-- Days of week -->
+    <string name="monday">M</string>
+    <string name="tuesday">T</string>
+    <string name="wednesday">W</string>
+    <string name="thursday">Th</string>
+    <string name="friday">F</string>
+    <string name="saturday">Sa</string>
+    <string name="sunday">Su</string>
+    
+    <!-- Alarm activity -->
+    <string name="alarm_ringing">Alarm!</string>
+    <string name="enter_challenge_text">Enter text to dismiss alarm</string>
+    <string name="dismiss_alarm">Dismiss</string>
+    <string name="snooze_alarm">Snooze</string>
+    <string name="incorrect_text">Incorrect text, try again</string>
+    
+    <!-- Settings -->
+    <string name="language_setting">App Language</string>
+    <string name="language_english">English</string>
+    <string name="language_russian">Русский</string>
+    <string name="language_changed">Language changed. Please restart the app</string>
+
+    <!-- Protection Settings -->
+    <string name="protection_settings">Protection Settings</string>
+    <string name="boot_protection">Boot Protection</string>
+    <string name="boot_protection_description">If the phone is rebooted while the alarm is active, the alarm will start immediately after boot</string>
+    <string name="power_menu_block">Block Power Menu</string>
+    <string name="power_menu_block_description">Block the power menu while the alarm is active (requires Accessibility Service)</string>
+    <string name="power_menu_block_service_description">This service blocks the power menu while the alarm is active to prevent bypassing the alarm by turning off the phone</string>
+    <string name="accessibility_service_not_enabled">Accessibility service is not enabled. Please enable it in settings.</string>
+    <string name="open_accessibility_settings">Open Accessibility Settings</string>
+    <string name="app_settings">App Settings</string>
+</resources>

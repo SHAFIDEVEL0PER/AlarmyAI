@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls:*)",
+      "Bash(dir /B *.md *.txt)",
+      "Bash(wc:*)",
+      "Bash(./gradlew assembleDebug:*)",
+      "WebSearch",
+      "Bash(ssh root@138.249.8.218 \"cat /etc/nginx/sites-enabled/nomercy-backend | grep listen\")",
+      "Bash(echo:*)"
+    ]
+  }
+}
